@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scylla LEGAZY Shop</title>
+<style>
+body{font-family:'Segoe UI',Tahoma,Verdana,sans-serif;background-color:#1e1e2f;color:#fff;margin:0;padding:0;}
+header{text-align:center;padding:20px;background:linear-gradient(90deg,#2e2e4f,#4a4a7f);position:relative;}
+.logo-bg{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0.05;z-index:-1;}
+.logo-bg img{width:100%;height:100%;object-fit:cover;}
+#cart{margin-top:10px;font-weight:bold;}
+.promo-slider{position:relative;width:90%;max-width:600px;margin:20px auto;overflow:hidden;border-radius:10px;box-shadow:0 0 10px #000;}
+.promo-slide{display:none;text-align:center;background-color:#2a2a3e;padding:20px;border-radius:10px;}
+.promo-slide.active{display:block;}
+.promo-slide img{max-width:100%;height:auto;border-radius:10px;margin-bottom:10px;}
+.product-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;}
+.product-card{background-color:#2a2a3e;padding:15px;border-radius:10px;width:200px;text-align:center;box-shadow:0 0 10px #000;}
+.product-card h3{margin:10px 0;}
+.product-card button{background-color:#ffcc00;border:none;color:#000;padding:8px 12px;cursor:pointer;border-radius:5px;margin-top:10px;}
+.product-card button:hover{background-color:#ffaa00;}
+.product-card img{max-width:100%;border-radius:5px;margin-bottom:10px;}
+#login-btn-container{position:absolute;top:20px;right:20px;}
+#login-btn-container button,#user-display button{padding:8px 12px;border:none;border-radius:5px;background:#ffcc00;color:#000;cursor:pointer;}
+#login-btn-container button:hover,#user-display button:hover{background:#ffaa00;}
+.modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;overflow:auto;background-color:rgba(0,0,0,0.6);}
+.modal-content{background-color:#2a2a3e;margin:15% auto;padding:20px;border-radius:10px;width:90%;max-width:400px;text-align:center;color:#fff;}
+.modal-content input{width:90%;padding:10px;margin:10px 0;border-radius:5px;border:none;}
+.modal-content button{width:95%;padding:10px;background:#ffcc00;color:#000;border:none;border-radius:5px;cursor:pointer;}
+.modal-content button:hover{background:#ffaa00;}
+.close{color:#fff;float:right;font-size:28px;font-weight:bold;cursor:pointer;}
+.close:hover{color:#ffcc00;}
+footer{text-align:center;padding:10px;background:#2e2e4f;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo-bg"><img src="images/logo.png" alt="Scylla LEGAZY Shop Logo"></div>
+<h1>🎉 Scylla LEGAZY Shop – Grand Opening 🎉</h1>
+<p>ยินดีต้อนรับ! โปรโมชั่นพิเศษรอคุณอยู่ 💎🎣🎁</p>
+<div id="cart">🛒 ตะกร้า: <span id="cart-count">0</span> ชิ้น | รวมราคา: <span id="cart-total">0</span>฿</div>
+<div id="login-btn-container"><button id="loginBtn">ล็อกอิน / สมัคร</button></div>
+<div id="user-display" style="display:none;"><span id="user-name"></span> | <button id="logoutBtn">ออกจากระบบ</button></div>
+</header>
+
+<div id="loginModal" class="modal">
+<div class="modal-content">
+<span class="close">&times;</span>
+<h2>เข้าสู่ระบบ / สมัครสมาชิก</h2>
+<form id="loginForm">
+<input type="text" id="username" placeholder="รหัสบน (ชื่อ Roblox)" required>
+<input type="password" id="password" placeholder="รหัสล่าง (8 ตัวอักษร)" required>
+<button type="submit">เข้าสู่ระบบ</button>
+</form>
+</div>
+</div>
+
+<section class="promo-section">
+<h2>🎁 โปรโมชั่นพิเศษ</h2>
+<div class="promo-slider">
+<div class="promo-slide active"><img src="images/promo1.png" alt="โปรโมชั่น 100฿" /><p>ครบ 100฿ → แถม Ex Relic x2</p></div>
+<div class="promo-slide"><img src="images/promo2.png" alt="โปรโมชั่น 150฿" /><p>ครบ 150฿ → แถม Ex Relic x5 + เควส Evil Pitchfork Rod ฟรี</p></div>
+<div class="promo-slide"><img src="images/promo3.png" alt="โปรโมชั่น 200฿" /><p>ครบ 200฿ → แถม Ex Relic x15 (ถ้ามีแล้ว → แถม Ex Relic x10 แทน)</p></div>
+<div class="promo-slide"><img src="images/promo4.png" alt="สะสมครบ 300฿" /><p>สะสมครบ 300฿ → ทำเควส Tryhard Rod ฟรี</p></div>
+<div class="promo-slide"><img src="images/promo5.png" alt="จำกัดคน" /><p>✨ จำกัด 1–20 ตุลาคม 2568</p></div>
+</div>
+</section>
+
+<section>
+<h2>💎 Relics</h2>
+<div class="product-grid">
+<div class="product-card"><h3>Cosmic Relic</h3><p>ราคา: 15฿</p><img src="images/cosmic.png"><button class="add-to-cart" data-name="Cosmic Relic" data-price="15">สั่งซื้อ</button></div>
+<div class="product-card"><h3>Ex Relic</h3><p>ราคา: 5฿</p><img src="images/ex.png"><button class="add-to-cart" data-name="Ex Relic" data-price="5">สั่งซื้อ</button></div>
+<div class="product-card"><h3>En Relic 100 pcs</h3><p>ราคา: 8฿</p><img src="images/en100.png"><button class="add-to-cart" data-name="En Relic 100 pcs" data-price="8">สั่งซื้อ</button></div>
+<div class="product-card"><h3>En Relic 200+20 pcs</h3><p>ราคา: 15฿</p><img src="images/en220.png"><button class="add-to-cart" data-name="En Relic 200+20 pcs" data-price="15">สั่งซื้อ</button></div>
+<div class="product-card"><h3>En Relic 400+150 pcs</h3><p>ราคา: 30฿</p><img src="images/en400.png"><button class="add-to-cart" data-name="En Relic 400+150 pcs" data-price="30">สั่งซื้อ</button></div>
+</div>
+</section>
+
+<section>
+<h2>🎣 Rods & Sets</h2>
+<div class="product-grid">
+<div class="product-card"><h3>Set Onirifalx Rod</h3><p>ราคา: 99฿</p><img src="images/onirifalx.png"><button class="add-to-cart" data-name="Set Onirifalx Rod" data-price="99">สั่งซื้อ</button></div>
+<div class="product-card"><h3>Floppy (ซื้อแยกได้)</h3><p>ราคา: 30฿</p><img src="images/floppy.png"><button class="add-to-cart" data-name="Floppy" data-price="30">สั่งซื้อ</button></div>
+<div class="product-card"><h3>Boot (ซื้อแยกได้)</h3><p>ราคา: 8฿</p><img src="images/boot.png"><button class="add-to-cart" data-name="Boot" data-price="8">สั่งซื้อ</button></div>
+<div class="product-card"><h3>Scylla (ซื้อแยกได้)</h3><p>ราคา: 65฿</p><img src="images/scylla.png"><button class="add-to-cart" data-name="Scylla" data-price="65">สั่งซื้อ</button></div>
+<div class="product-card"><h3>Evil Pitchfork Rod</h3><p>ราคา: 25฿</p><img src="images/evil.png"><button class="add-to-cart" data-name="Evil Pitchfork Rod" data-price="25">สั่งซื้อ</button></div>
+<div class="product-card"><h3>Tryhard Rod</h3><p>ราคา: 200฿</p><img src="images/tryhard.png"><button class="add-to-cart" data-name="Tryhard Rod" data-price="200">สั่งซื้อ</button></div>
+</div>
+</section>
+
+<footer>
+<p>ติดต่อเรา: <a href="https://facebook.com/FANG" target="_blank">Facebook FA NG</a></p>
+</footer>
+
+<script>
+// --- User Login/Register ---
+let currentUser = JSON.parse(localStorage.getItem("currentUser"));
+const loginBtnContainer = document.getElementById('login-btn-container');
+const userDisplay = document.getElementById('user-display');
+const userNameSpan = document.getElementById('user-name');
+
+function updateLoginDisplay(){
+    if(currentUser){
+        loginBtnContainer.style.display="none";
+        userDisplay.style.display="block";
+        userNameSpan.textContent = currentUser.username;
+    } else {
+        loginBtnContainer.style.display="block";
+        userDisplay.style.display="none";
+    }
+}
+updateLoginDisplay();
+
+// Modal
+const modal = document.getElementById('loginModal');
+const loginBtn = document.getElementById('loginBtn');
+const closeBtn = document.querySelector('.close');
+loginBtn.onclick = ()=>modal.style.display="block";
+closeBtn.onclick = ()=>modal.style.display="none";
+window.onclick = (e)=>{if(e.target===modal) modal.style.display="none";};
+
+// Logout
+document.getElementById('logoutBtn').onclick = ()=>{
+    localStorage.removeItem("currentUser");
+    currentUser=null;
+    updateLoginDisplay();
+};
+
+// Users
+const users = JSON.parse(localStorage.getItem("users"))||[];
+
+document.getElementById('loginForm').addEventListener('submit', function(e){
+e.preventDefault();
+const username=document.getElementById('username').value;
+const password=document.getElementById('password').value;
+
+// Admin
+if(username==="0613257074" && password==="KaranSTG"){
+    alert("เข้าสู่ระบบ Admin เรียบร้อย!");
+    currentUser={username:"Admin",role:"admin"};
+    localStorage.setItem("currentUser",JSON.stringify(currentUser));
+    updateLoginDisplay(); modal.style.display="none"; return;
+}
+
+// ลูกค้า
+let user=users.find(u=>u.username===username);
+if(user){if(user.password===password){currentUser=user;localStorage.setItem("currentUser",JSON.stringify(currentUser));alert(`เข้าสู่ระบบลูกค้า: ${username}`);updateLoginDisplay();modal.style.display="none";}
+else alert("รหัสล่างไม่ถูกต้อง!");}
+else {if(password.length===8){const newUser={username,password,role:"customer"};users.push(newUser);localStorage.setItem("users",JSON.stringify(users));currentUser=newUser;localStorage.setItem("currentUser",JSON.stringify(currentUser));alert("สมัครสมาชิกเรียบร้อย!");updateLoginDisplay();modal.style.display="none";}
+else alert("รหัสล่างลูกค้าต้อง 8 ตัวอักษร");}
+});
+
+// --- Promotion Slider ---
+let currentSlide=0;
+const slides=document.querySelectorAll('.promo-slide');
+function showSlide(index){slides.forEach((s,i)=>s.classList.toggle('active',i===index));}
+function nextSlide(){currentSlide=(currentSlide+1)%slides.length;showSlide(currentSlide);}
+if(slides.length>0){setInterval(nextSlide,3000);showSlide(currentSlide);}
+
+// --- Cart ---
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+const cartCountElem=document.getElementById('cart-count');
+const cartTotalElem=document.getElementById('cart-total');
+
+let cartCount=cart.reduce((a,b)=>a+b.count||1,0);
+let cartTotal=cart.reduce((a,b)=>a+b.price||0,0);
+if(cartCountElem) cartCountElem.textContent=cartCount;
+if(cartTotalElem) cartTotalElem.textContent=cartTotal;
+
+document.querySelectorAll('.add-to-cart').forEach(btn=>{
+btn.addEventListener('click',()=>{
+    if(!currentUser){alert("กรุณาเข้าสู่ระบบก่อนสั่งซื้อ!"); return;}
+    const name=btn.getAttribute('data-name');
+    const price=parseInt(btn.getAttribute('data-price'));
+    let item=cart.find(i=>i.name===name);
+    if(item){item.count=(item.count||1)+1; item.price+=price;} 
+    else cart.push({name,count:1,price});
+    cartCount++; cartTotal+=price;
+    if(cartCountElem) cartCountElem.textContent=cartCount;
+    if(cartTotalElem) cartTotalElem.textContent=cartTotal;
+    localStorage.setItem("cart",JSON.stringify(cart));
+    localStorage.setItem("orders",JSON.stringify(cart));
+    alert(`เพิ่ม ${name} ลงตะกร้า!`);
+});
+});
+</script>
+
+</body>
+</html>
